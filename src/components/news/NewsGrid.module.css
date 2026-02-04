@@ -1,0 +1,76 @@
+/* src/components/news/NewsGrid.module.css */
+
+/* --- 기존 그리드 스타일 유지 --- */
+.grid {
+  width: 100%;
+  display: grid;
+  gap: 27px;
+  grid-template-columns: 1fr;
+}
+
+.emptyState {
+  color: #666;
+  padding: 50px 0;
+  text-align: center;
+}
+
+/* --- 👇 [신규 추가] 카테고리 탭 영역 --- */
+.categoryBar {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px; /* 탭 사이 간격을 살짝 줌 (html은 0이었지만 클릭 편의상) */
+  margin-bottom: 27px; /* 그리드와의 간격 */
+  
+  /* (선택사항) 가로 스크롤 (모바일 대응) */
+  overflow-x: auto; 
+  white-space: nowrap;
+  -ms-overflow-style: none; /* IE, Edge 스크롤바 숨김 */
+  scrollbar-width: none;    /* Firefox 스크롤바 숨김 */
+}
+.categoryBar::-webkit-scrollbar {
+  display: none; /* Chrome 스크롤바 숨김 */
+}
+
+/* 기본 탭 버튼 (Unselected 상태) */
+.tab {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  
+  /* 텍스트 스타일 */
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: rgba(178, 178, 178, 1.00); /* 비활성 텍스트 색상 */
+  
+  /* 박스 스타일 */
+  padding: 4px 12px;
+  border-bottom: 1px solid rgba(118, 118, 118, 1.00); /* 비활성 밑줄 */
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+  
+  transition: all 0.2s ease;
+}
+
+.tab:hover {
+  color: #fff; /* 호버 시 살짝 밝게 */
+}
+
+/* 선택된 탭 (Active 상태) */
+.activeTab {
+  color: rgba(227, 227, 227, 1.00); /* 활성 텍스트 색상 */
+  border-bottom: 1px solid rgba(243, 243, 243, 1.00); /* 활성 밑줄 (흰색에 가까움) */
+  font-weight: 600; /* 선택된 건 살짝 두껍게 */
+}
+
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 27px;
+    padding: 24px 24px;
+  }
+  
+}

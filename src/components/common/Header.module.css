@@ -1,0 +1,35 @@
+/* Header.module.css */
+
+/* 헤더 컨테이너 */
+.header {
+  /* [가로 Fill] */
+  width: 100%;
+  
+  /* [세로 Hug] 높이를 지정하지 않으면 내부 콘텐츠(로고)만큼 자동으로 늘어납니다. */
+  display: flex;
+  flex-direction: column; /* 로고와 부제목을 세로로 배치 */
+  align-items: flex-start;
+  
+  /* 여백 설정 (필요에 따라 조정) */
+  padding-top: 20px;
+  padding-bottom: 20px;
+  /* background-color: #111;  <-- 헤더 영역 확인하고 싶으면 주석 풀기 */
+}
+
+/* 로고 이미지 */
+.logo {
+  /* 원본 크기 유지 (375 x 59) */
+  width: 375px;
+  height: 59px;
+  
+  /* 📱 [반응형] 화면이 375px보다 작을 때(아주 작은 폰)는 꽉 차게 줄어들도록 */
+  max-width: 100%; 
+  height: auto;
+}
+
+.subtitle {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: #888;
+  font-weight: 500;
+}
